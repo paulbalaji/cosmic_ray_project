@@ -49,7 +49,7 @@ async function init() {
     master,
     running = false,
     position = 0,
-    rate = Number($("rate").value);
+    rate = Number(document.querySelector('[data-rate][aria-pressed="true"]').dataset.rate);
   let index = 0,
     next = 0,
     origin = 0,
@@ -244,10 +244,14 @@ async function init() {
   };
   $("reset").onclick = () => jump(0);
   seek.oninput = () => jump(Number(seek.value));
-  $("rate").onchange = (event) => {
-    rate = Number(event.target.value);
-    jump(position);
-  };
+  const speeds = document.querySelectorAll("[data-rate]");
+  for (const button of speeds) {
+    button.onclick = () => {
+      rate = Number(button.dataset.rate);
+      for (const option of speeds) option.setAttribute("aria-pressed", option === button);
+      jump(position);
+    };
+  }
   $("gain").oninput = (event) => {
     if (master)
       master.gain.setTargetAtTime(Number(event.target.value) / 100, audio.currentTime, 0.02);

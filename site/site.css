@@ -147,20 +147,17 @@ input[type="range"] {
   background: transparent;
 }
 button,
-select,
 summary {
   cursor: pointer;
   color: inherit;
   font: inherit;
 }
-button,
-select {
+button {
   border: 1px solid var(--line);
   background: transparent;
   border-radius: 9px;
 }
-button:hover,
-select:hover {
+button:hover {
   background: #302e41;
 }
 :focus-visible {
@@ -210,16 +207,27 @@ select:hover {
 }
 .speed {
   margin-left: auto;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
 }
-select {
-  padding: 9px 12px;
-  color: var(--paper);
-  background: #171622;
+.speed button {
+  border: none;
+  justify-content: center;
+  font: 13px var(--mono);
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 6px;
+}
+.speed button[aria-pressed="true"] {
+  background: #39354b;
+  color: var(--mint);
 }
 #gain {
-  height: 4px;
-  background: #494659;
   width: 100px;
+  height: 34px;
+  background: linear-gradient(#494659, #494659) center/100% 4px no-repeat;
 }
 #gain::-webkit-slider-thumb {
   appearance: none;
@@ -375,10 +383,9 @@ summary {
 }
 @media (max-width: 385px) {
   #gain {
-    width: 62px;
+    width: 54px;
   }
-  .volume,
-  .speed {
+  .volume {
     gap: 5px;
     font-size: 12px;
   }
@@ -395,17 +402,44 @@ summary {
     font-size: 11px;
   }
 }
-#gain {
-  height: 34px;
-  background: linear-gradient(#494659, #494659) center/100% 4px no-repeat;
-}
-@media (min-width: 490px) and (max-width: 760px) {
+@media (max-width: 900px) {
   .transport {
     display: grid;
-    grid-template-columns: auto auto auto;
-    justify-content: space-between;
+    grid-template-columns: auto auto 1fr;
+    gap: 12px;
+  }
+  .speed {
+    grid-column: 1/3;
+    margin: 0;
+    width: max-content;
+  }
+  #time,
+  .volume {
+    justify-self: end;
+  }
+}
+@media (max-width: 550px) {
+  .speed button {
+    font-size: 12px;
+    padding: 0 7px;
   }
   .volume {
-    grid-column: 2/4;
+    gap: 6px;
+  }
+  #gain {
+    width: clamp(54px, 18vw, 90px);
+  }
+}
+@media (max-width: 385px) {
+  .transport {
+    gap: 8px;
+    padding: 10px;
+  }
+  .speed button {
+    padding: 0 5px;
+    font-size: 11px;
+  }
+  .volume svg {
+    width: 16px;
   }
 }

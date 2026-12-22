@@ -51,17 +51,27 @@
           </button>
           <button id="reset" title="Restart recording" aria-label="Restart recording">↺</button>
           <span id="time"></span>
-          <label class="speed"
-            >Speed
-            <select id="rate" aria-label="Playback speed">
-              <option value="80">80×</option>
-              <option value="160">160×</option>
-              <option value="320" selected>320×</option>
-              <option value="640">640×</option>
-            </select>
-          </label>
+          <div class="speed" role="group" aria-label="Playback speed">
+            <button data-rate="80" aria-pressed="false">80×</button>
+            <button data-rate="160" aria-pressed="false">160×</button>
+            <button data-rate="320" aria-pressed="true">320×</button>
+            <button data-rate="640" aria-pressed="false">640×</button>
+          </div>
           <label class="volume"
-            >Volume <input type="range" id="gain" aria-label="Volume" min="0" max="100" value="60"
+            ><svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              width="20"
+              height="20"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6M19 6q6 6 0 12" />
+            </svg>
+            <input type="range" id="gain" aria-label="Volume" min="0" max="100" value="60"
           /></label>
         </div>
         <p role="alert" id="error"></p>
