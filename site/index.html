@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cosmic Rays · A detector sonification</title>
+    <meta
+      name="description"
+      content="Listen to 3,007 events from three cosmic ray detectors, recorded across 76 hours in 2013."
+    />
+    <link rel="canonical" href="https://6f-cosmicray.pbio.xyz/" />
+    <link rel="icon" href="favicon.svg" />
+    <link rel="stylesheet" href="site.css" />
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="https://code.pbio.xyz/">← Code by Paul</a>
+      <a href="https://github.com/paulbalaji/cosmic_ray_project">GitHub ↗</a>
+    </header>
+    <main>
+      <div class="intro">
+        <h1><img src="favicon.svg" alt="" />Cosmic Rays</h1>
+        <p>76 hours of detector readings, set to sound.<br />28 February to 4 March 2013</p>
+      </div>
+      <section aria-label="Detector player">
+        <div id="stage">
+          <canvas
+            id="field"
+            role="img"
+            aria-label="A shifting landscape of detector readings. Each ridge shows the combined signal of a run of events."
+          ></canvas>
+          <div class="readout"><span id="date"></span><b id="clock"></b></div>
+          <div class="readout right">
+            <span>Event <span id="number"></span> / 3,007</span><b id="note"></b>
+          </div>
+          <div id="spectrum" aria-hidden="true"><canvas id="bars"></canvas></div>
+          <input
+            type="range"
+            id="seek"
+            aria-label="Recording position"
+            min="0"
+            max="273472"
+            value="0"
+            disabled
+          />
+        </div>
+        <div class="transport">
+          <button id="play" disabled>
+            <span id="playIcon">▶</span><span id="playText">Play</span>
+          </button>
+          <button id="reset" title="Restart recording" aria-label="Restart recording">↺</button>
+          <span id="time"></span>
+          <label class="speed"
+            >Speed
+            <select id="rate" aria-label="Playback speed">
+              <option value="80">80×</option>
+              <option value="160">160×</option>
+              <option value="320" selected>320×</option>
+              <option value="640">640×</option>
+            </select>
+          </label>
+          <label class="volume"
+            >Volume <input type="range" id="gain" aria-label="Volume" min="0" max="100" value="60"
+          /></label>
+        </div>
+        <p role="alert" id="error"></p>
+      </section>
+      <div class="caption">
+        <h2>Detectors</h2>
+        <span>Toggle a channel to mute it</span>
+      </div>
+      <div id="mixer"></div>
+      <details>
+        <summary>How the recording becomes sound</summary>
+        <p>
+          My Year 12 project turned cosmic ray detector readings into MIDI. Here you’re hearing a
+          new synthesis of the
+          <a
+            href="https://github.com/paulbalaji/cosmic_ray_project/blob/master/alta/output/textfilescombined.txt"
+            >original data</a
+          >. Each row gives a timestamp and three signal levels. The archive clock runs faster than
+          real time, keeping the gaps between events in proportion.
+        </p>
+        <p>
+          Following the
+          <a href="https://github.com/paulbalaji/cosmic_ray_project/blob/master/alta/NEWMIDIOUT.py"
+            >Python score</a
+          >, the rounded mean of the three signals sets the pitch in hertz, tuned to the nearest
+          MIDI note. A cube root sets each channel’s volume. North plays in the centre, East on the
+          right and West on the left. Muting a channel leaves the pitch intact.
+        </p>
+        <p>
+          Each ridge plots 64 consecutive events, with height set by their mean signal. The white
+          dot marks the current event. The strip below shows peak signals over the whole recording.
+          Drag it to move through time, or press Space to play and pause.
+        </p>
+      </details>
+    </main>
+  </body>
+</html>
