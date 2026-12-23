@@ -2,7 +2,7 @@
 set -eu
 cd "$(dirname "$0")"
 mkdir -p dist
-install -m 644 index.html site.css site.js favicon.svg preview.png _headers dist/
+install -m 644 index.html site.css site.js share.js favicon.svg mark.svg preview.png _headers dist/
 python3 - <<'PY'
 import json, re
 from datetime import datetime

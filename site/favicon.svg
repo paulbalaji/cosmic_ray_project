@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="20" fill="#bcffdc"/><path fill="none" stroke="#14131b" stroke-width="2" d="M20 4v32M4 20h32M8 8l24 24M8 32 32 8M12 6l16 28M6 28l28-16M6 12l28 16M12 34 28 6"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      #detectors { animation: scan 8s linear infinite; transform-origin: 20px 20px; }
+      @keyframes scan { to { transform: rotate(360deg); } }
+    }
+  </style>
+  <circle cx="20" cy="20" r="20" fill="#14131b"/>
+  <g id="detectors" fill="none" stroke-width="5" stroke-linecap="round">
+    <path d="M20 5a15 15 0 0 1 15 15" stroke="#bcffdc"/>
+    <path d="M33 27.5A15 15 0 0 1 12.5 33" stroke="#ffbd94"/>
+    <path d="M7 27.5A15 15 0 0 1 12.5 7" stroke="#c8b1ff"/>
+  </g>
+  <circle cx="20" cy="20" r="5" fill="#fff"/>
+</svg>

@@ -1,3 +1,4 @@
+import { copyLink } from "./share.js";
 const $ = (id) => document.getElementById(id);
 const colors = ["#b9ffdc", "#ffbd94", "#c8b1ff"];
 const names = ["North", "East", "West"];
@@ -45,6 +46,7 @@ async function init() {
     return button;
   });
 
+  const speeds = document.querySelectorAll("[data-rate]");
   let audio,
     master,
     running = false,
@@ -159,14 +161,18 @@ async function init() {
     });
   }
 
+  let displayedSecond = -1;
   function render() {
+    const second = Math.floor(position);
+    if (displayedSecond === second && previous === index) return;
+    displayedSecond = second;
     const current = events[index];
     const date = new Date(epoch + position * 1000).toISOString();
     $("clock").textContent = date.slice(11, 19);
     $("date").textContent =
       date.slice(8, 10) + (date.slice(5, 7) === "02" ? " Feb " : " Mar ") + date.slice(0, 4);
     $("time").textContent = elapsed(position / rate) + " / " + elapsed(total / rate);
-    seek.value = position;
+    seek.value = second;
     $("spectrum").style.setProperty("--played", (100 * position) / total + "%");
     seek.setAttribute("aria-valuetext", $("date").textContent + " " + $("clock").textContent);
     if (previous === index) return;
@@ -232,6 +238,7 @@ async function init() {
   }
 
   function jump(value) {
+    displayedSecond = -1;
     for (const tone of voices) tone.stop();
     voices.clear();
     position = value;
@@ -258,7 +265,6 @@ async function init() {
   };
   $("reset").onclick = () => jump(0);
   seek.oninput = () => jump(Number(seek.value));
-  const speeds = document.querySelectorAll("[data-rate]");
   for (const button of speeds) {
     button.onclick = () => {
       rate = Number(button.dataset.rate);
@@ -266,10 +272,15 @@ async function init() {
       jump(position);
     };
   }
-  $("gain").oninput = (event) => {
-    if (master)
-      master.gain.setTargetAtTime(Number(event.target.value) / 100, audio.currentTime, 0.02);
+  $("gain").oninput = () => {
+    if (master) master.gain.setTargetAtTime(Number($("gain").value) / 100, audio.currentTime, 0.02);
   };
+  seek.addEventListener("keydown", (event) => {
+    if (event.key === "PageDown" || event.key === "PageUp") {
+      event.preventDefault();
+      jump(Math.max(0, Math.min(total, position + (event.key === "PageUp" ? 1 : -1) * rate * 5)));
+    }
+  });
   document.addEventListener("keydown", (event) => {
     if (event.code === "Space" && !event.repeat && event.target === document.body) {
       event.preventDefault();
@@ -284,8 +295,44 @@ async function init() {
     drawBars();
     render();
   });
+  function loadRecording() {
+    if (running) {
+      setRunning(false);
+      audio.suspend();
+    }
+    const state = new URLSearchParams(location.hash.length <= 128 ? location.hash.slice(1) : "");
+    const read = (key, limit, fallback) => {
+      const value = state.get(key);
+      return /^\d{1,6}$/.test(value) && Number(value) <= limit ? Number(value) : fallback;
+    };
+    const speed = read("speed", 640, 320);
+    rate = Array.from(speeds).some((b) => Number(b.dataset.rate) === speed) ? speed : 320;
+    speeds.forEach((b) => b.setAttribute("aria-pressed", Number(b.dataset.rate) === rate));
+    $("gain").value = read("gain", 100, 60);
+    $("gain").oninput();
+    const mask = /^[01]{3}$/.test(state.get("channels")) ? state.get("channels") : "111";
+    channels.forEach((button, i) => {
+      button.setAttribute("aria-pressed", mask[i] === "1");
+      if (outputs[i]) outputs[i].gain.value = Number(mask[i]);
+    });
+    previous = -1;
+    jump(read("t", total, 0));
+  }
+  $("share").onclick = () => {
+    if (running) $("play").click();
+    const mask = channels.map((b) => Number(b.ariaPressed === "true")).join("");
+    copyLink(
+      new URLSearchParams({
+        t: Math.floor(position),
+        speed: rate,
+        gain: $("gain").value,
+        channels: mask,
+      }),
+    );
+  };
+  window.addEventListener("hashchange", loadRecording);
   drawBars();
-  render();
+  loadRecording();
   seek.disabled = $("play").disabled = false;
 }
 

@@ -42,11 +42,12 @@
   <body>
     <header>
       <a href="https://code.pbio.xyz/">← Code by Paul</a>
+      <button id="share" aria-label="Copy settings link" title="Copy settings link">Share</button>
       <a href="https://github.com/paulbalaji/cosmic_ray_project">GitHub ↗</a>
     </header>
     <main>
       <div class="intro">
-        <h1><img src="favicon.svg" alt="" />Cosmic Rays</h1>
+        <h1><img src="mark.svg" alt="" />Cosmic Rays</h1>
         <p>76 hours of detector readings, set to sound.<br />28 February to 4 March 2013</p>
       </div>
       <section aria-label="Detector player">
@@ -134,5 +135,17 @@
         </p>
       </details>
     </main>
+    <footer>
+      <div class="related" role="navigation" aria-label="Related experiments">
+        <a href="https://6f-shm.pbio.xyz/">Simple harmonic motion ↗</a>
+        <a href="https://lab.pbio.xyz/">Lab ↗</a>
+      </div>
+    </footer>
+    <span id="shared" role="status"></span>
+    <dialog id="copy-dialog" aria-labelledby="copy-title">
+      <h2 id="copy-title">Copy settings link</h2>
+      <input type="text" readonly aria-label="Settings link" id="copy-url" />
+      <button id="dismiss">Done</button>
+    </dialog>
   </body>
 </html>

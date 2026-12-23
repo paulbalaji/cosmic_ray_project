@@ -626,3 +626,86 @@ summary {
     font-size: 42px;
   }
 }
+header #share {
+  border: 0;
+  min-height: 0;
+  background: none;
+  padding: 5px 3px;
+  margin: -5px 0;
+  font: inherit;
+  color: #bcffdc;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  touch-action: manipulation;
+}
+header #share:hover {
+  color: inherit;
+}
+header #share {
+  margin-left: auto;
+  margin-right: clamp(12px, 3vw, 32px);
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding: 14px 0 30px;
+  font: 13px var(--mono);
+}
+details {
+  margin-bottom: 20px;
+}
+
+.related {
+  display: flex;
+  gap: 6px 20px;
+  flex-wrap: wrap;
+  font: 13px var(--mono);
+  padding-block: 6px;
+}
+.related a {
+  color: #bcffdc;
+  text-underline-offset: 4px;
+  padding: 5px 0;
+}
+#shared:not(:empty) {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  border-radius: 7px;
+  padding: 10px 17px;
+  background: #bcffdc;
+  color: #100f16;
+  font: 14px var(--mono);
+  pointer-events: none;
+}
+#copy-dialog {
+  width: min(440px, 90%);
+  padding: 20px;
+  border: 1px solid #bcffdc;
+  color: inherit;
+  background: #100f16;
+  border-radius: 10px;
+}
+#copy-dialog::backdrop {
+  background: #07081099;
+}
+#copy-dialog h2 {
+  font-size: 22px;
+}
+#copy-url {
+  display: block;
+  border: 1px solid currentColor;
+  width: 100%;
+  height: 44px;
+  font: 16px var(--mono);
+  background: transparent;
+  color: inherit;
+  cursor: text;
+  padding: 6px;
+  margin: 18px 0;
+  touch-action: auto;
+}
+#dismiss {
+  padding-inline: 18px;
+}
