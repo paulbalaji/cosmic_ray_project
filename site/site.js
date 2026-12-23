@@ -109,14 +109,14 @@ async function init() {
     }
     const rows = 30;
     front = Math.min(Math.floor(index / laneSize), Math.ceil(events.length / laneSize) - rows);
-    const base = h - 62,
+    const base = h - 64,
       rise = h * 0.32;
     const strips = [];
     for (let r = rows - 1; r >= 0; r--) {
       const depth = r / (rows - 1);
       const line = new Path2D();
       const points = (strips[r] = []);
-      const scale = (1 - depth * 0.44) * (w < 640 ? 0.97 : 0.9);
+      const scale = (1 - depth * 0.44) * (w < 640 ? 0.9 : 0.93);
       const y = base - depth * (base - h * 0.35);
       for (let col = 0; col < laneSize; col++) {
         const record = events[(front + r) * laneSize + col];
@@ -167,6 +167,7 @@ async function init() {
       date.slice(8, 10) + (date.slice(5, 7) === "02" ? " Feb " : " Mar ") + date.slice(0, 4);
     $("time").textContent = elapsed(position / rate) + " / " + elapsed(total / rate);
     seek.value = position;
+    $("spectrum").style.setProperty("--played", (100 * position) / total + "%");
     seek.setAttribute("aria-valuetext", $("date").textContent + " " + $("clock").textContent);
     if (previous === index) return;
     if (Math.floor(previous / laneSize) !== Math.floor(index / laneSize)) drawField();
@@ -184,6 +185,19 @@ async function init() {
     c.drawImage(landscape, 0, 0, w, h);
     const [x, y] = strips[Math.floor(index / laneSize) - front][index % laneSize];
     c.save();
+    const sum = current[1] + current[2] + current[3];
+    let angle = -Math.PI / 2;
+    for (const [i, color] of colors.entries()) {
+      const span = (Math.PI * 2 * current[i + 1]) / sum;
+      if (span > 0) {
+        c.beginPath();
+        c.arc(x, y, 10, angle, angle + span);
+        c.strokeStyle = color;
+        c.lineWidth = 3;
+        c.stroke();
+      }
+      angle += span;
+    }
     c.fillStyle = "#fff";
     c.shadowColor = colors[0];
     c.shadowBlur = reduced.matches ? 0 : 12;
